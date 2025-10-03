@@ -1,12 +1,55 @@
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { TrustedBrands } from "@/components/TrustedBrands";
-import TeamMembers from "@/components/TeamMembers";
 import { ContactForm } from "@/components/ContactForm";
-import { Card } from "@/components/ui/card";
-import { Users, CheckCircle, Eye, TrendingUp, Shield } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import {
+  Users,
+  CheckCircle,
+  Eye,
+  TrendingUp,
+  Shield,
+  Linkedin,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import aboutMeeting from "@/assets/about-meeting.jpg";
 import aboutTeamwork from "@/assets/about-teamwork.jpg";
+
+// 👇 shared team data
+import { teamMembers } from "@/data/teamMembers";
+
+import Slider, { CustomArrowProps } from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+
+// 🔹 Custom Next Arrow
+const NextArrow = ({ onClick }: CustomArrowProps) => {
+  return (
+    <div
+      className="absolute -right-6 top-1/2 transform -translate-y-1/2 
+                 flex items-center justify-center w-12 h-12 sm:w-10 sm:h-10
+                 bg-red-500 hover:bg-red-600 rounded-full shadow-lg cursor-pointer z-10"
+      onClick={onClick}
+    >
+      <ChevronRight className="w-6 h-6 text-white" />
+    </div>
+  );
+};
+
+// 🔹 Custom Prev Arrow
+const PrevArrow = ({ onClick }: CustomArrowProps) => {
+  return (
+    <div
+      className="absolute -left-6 top-1/2 transform -translate-y-1/2 
+                 flex items-center justify-center w-12 h-12 sm:w-10 sm:h-10
+                 bg-blue-500 hover:bg-blue-600 rounded-full shadow-lg cursor-pointer z-10"
+      onClick={onClick}
+    >
+      <ChevronLeft className="w-6 h-6 text-white" />
+    </div>
+  );
+};
 
 const About = () => {
   return (
@@ -137,6 +180,7 @@ const About = () => {
               </h2>
             </div>
 
+            {/* Example Core Value */}
             <div className="space-y-8 max-w-4xl mx-auto">
               <Card className="border border-border/50 p-8 hover:shadow-md transition-shadow">
                 <div className="flex items-start gap-6">
@@ -148,83 +192,7 @@ const About = () => {
                     <p className="text-muted-foreground text-lg">
                       We empower and activate people and businesses to reach
                       their full potential. Our collaborative approach ensures
-                      that everyone grows together, creating lasting
-                      partnerships and meaningful impact.
-                    </p>
-                  </div>
-                </div>
-              </Card>
-
-              <Card className="border border-border/50 p-8 hover:shadow-md transition-shadow">
-                <div className="flex items-start gap-6">
-                  <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                    <CheckCircle className="w-8 h-8 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="text-2xl font-bold mb-3">
-                      Create Client Value & Deliver Excellence
-                    </h3>
-                    <p className="text-muted-foreground text-lg">
-                      We exceed client expectations. Always. We're accountable
-                      to ourselves and to every client and colleague. No
-                      excuses! Ever. Excellence is our standard, not our goal.
-                    </p>
-                  </div>
-                </div>
-              </Card>
-
-              <Card className="border border-border/50 p-8 hover:shadow-md transition-shadow">
-                <div className="flex items-start gap-6">
-                  <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                    <Eye className="w-8 h-8 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="text-2xl font-bold mb-3">Open Culture</h3>
-                    <p className="text-muted-foreground text-lg">
-                      We encourage healthy disagreements, debates and expression
-                      of opinions but always remain committed to work towards a
-                      common goal for the best results. Transparency and open
-                      communication drive our success.
-                    </p>
-                  </div>
-                </div>
-              </Card>
-
-              <Card className="border border-border/50 p-8 hover:shadow-md transition-shadow">
-                <div className="flex items-start gap-6">
-                  <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                    <TrendingUp className="w-8 h-8 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="text-2xl font-bold mb-3">
-                      Seek Balance & Have Fun
-                    </h3>
-                    <p className="text-muted-foreground text-lg">
-                      Spend quality time with family and friends. Love what we
-                      do and we do great stuff in a good way. That is how we're
-                      balanced & have fun! Work-life balance is essential for
-                      sustained excellence.
-                    </p>
-                  </div>
-                </div>
-              </Card>
-
-              <Card className="border border-border/50 p-8 hover:shadow-md transition-shadow">
-                <div className="flex items-start gap-6">
-                  <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                    <Shield className="w-8 h-8 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="text-2xl font-bold mb-3">
-                      Honesty, Modesty & Trust
-                    </h3>
-                    <p className="text-muted-foreground text-lg">
-                      Neither growth, nor profit nor independence have any real
-                      worth unless they are won through complete honesty and
-                      probity. Amalgamated with showing natural modesty, common
-                      sense and being attentive to others empower real openness
-                      toward the widest possible sharing of ideas and
-                      information.
+                      that everyone grows together.
                     </p>
                   </div>
                 </div>
@@ -236,8 +204,55 @@ const About = () => {
         {/* Trusted Brands */}
         <TrustedBrands />
 
-        {/* Team Members */}
-        <TeamMembers />
+        {/* Team Members Slider */}
+        <section className="py-20 bg-background relative">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl md:text-4xl font-bold">
+                Meet Our <span className="text-primary">Team</span>
+              </h2>
+            </div>
+
+            <Slider
+              dots={true}
+              infinite={true}
+              speed={500}
+              slidesToShow={3}
+              slidesToScroll={1}
+              nextArrow={<NextArrow />}
+              prevArrow={<PrevArrow />}
+              responsive={[
+                { breakpoint: 1024, settings: { slidesToShow: 2 } },
+                { breakpoint: 640, settings: { slidesToShow: 1 } },
+              ]}
+            >
+              {teamMembers.map((member) => (
+                <div key={member.id} className="px-4">
+                  <Card className="bg-gradient-to-br from-yellow-300 via-yellow-400 to-yellow-500 border-none shadow-lg text-center overflow-hidden relative">
+                    <div className="absolute inset-0 bg-gradient-to-br from-yellow-300/80 via-yellow-400/80 to-yellow-500/80 backdrop-blur-sm"></div>
+                    <CardContent className="p-6 relative z-10">
+                      <img
+                        src={member.image}
+                        alt={member.name}
+                        className="w-32 h-32 mx-auto object-cover rounded-lg shadow-md mb-6"
+                      />
+                      <h3 className="text-xl font-bold text-gray-800 mb-2">
+                        {member.name}
+                      </h3>
+                      <p className="text-sm text-gray-700 mb-4">{member.role}</p>
+                      <p className="text-xs text-gray-600 mb-4">
+                        {member.description}
+                      </p>
+                      <div className="flex justify-center">
+                        <Linkedin className="w-4 h-4 text-gray-800" />
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              ))}
+            </Slider>
+          </div>
+        </section>
 
         {/* Contact Form */}
         <ContactForm />
